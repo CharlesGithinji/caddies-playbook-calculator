@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia Golf Trip Budget Calculator | The Caddie's Playbook</title>
+<meta name="description" content="Estimate green fees, caddies, tips, hotel and transfers across 56 golf courses in Thailand, Vietnam, Japan, Bali, Malaysia and the Philippines.">
+<meta property="og:title" content="Asia Golf Trip Budget Calculator | The Caddie's Playbook">
+<meta property="og:description" content="Estimate green fees, caddies, tips, hotel and transfers across 56 golf courses in Thailand, Vietnam, Japan, Bali, Malaysia and the Philippines.">
+<meta property="og:image" content="https://calculator.caddiesplaybook.com/logo.png">
+<link rel="icon" type="image/png" href="./logo.png">
+<style>
+html,body{margin:0;background:#FFF5DB;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;}
+.cp-calc-root{--cp-green:#126800;--cp-green-dark:#0c4a00;--cp-gold:#FFBE00;--cp-cream:#FFF5DB;--cp-ink:#1B241B;--cp-muted:#5b665b;--cp-line:#e8e2cf;--cp-white:#ffffff;
+  box-sizing:border-box;margin:0;padding:0;background:var(--cp-cream);color:var(--cp-ink);font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.cp-calc-root *,.cp-calc-root *::before,.cp-calc-root *::after{box-sizing:border-box;}
+.cp-calc-root h1,.cp-calc-root h2,.cp-calc-root h3{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;color:var(--cp-ink);margin:0;line-height:1.2;font-weight:700;}
+.cp-calc-root p{margin:0;}
+.cp-calc-root a{color:inherit;}
+.cp-calc-root button,.cp-calc-root select,.cp-calc-root input{font-family:inherit;}
+.cp-calc-root .cp-wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
+/* Header */
+.cp-calc-root .cp-header{background:var(--cp-green);color:#fff;}
+.cp-calc-root .cp-header .cp-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;}
+.cp-calc-root .cp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-size:22px;font-weight:700;letter-spacing:.2px;}
+.cp-calc-root .cp-logo{display:block;width:64px;height:48px;object-fit:cover;object-position:center;border-radius:6px;flex:none;background:var(--cp-gold);}
+.cp-calc-root .cp-btn{display:inline-block;background:var(--cp-gold);color:var(--cp-green-dark);text-decoration:none;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid var(--cp-gold);transition:background .15s,color .15s;}
+.cp-calc-root .cp-btn:hover{background:#fff;border-color:#fff;color:var(--cp-green);}
+.cp-calc-root .cp-btn-light{background:#fff;border-color:#fff;color:var(--cp-green);}
+/* Hero */
+.cp-calc-root .cp-hero{padding:40px 0 12px;text-align:center;}
+.cp-calc-root .cp-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cp-green);background:#fff;border:1px solid var(--cp-line);border-radius:999px;padding:5px 14px;margin-bottom:14px;}
+.cp-calc-root .cp-hero h1{font-size:42px;margin-bottom:12px;}
+.cp-calc-root .cp-hero p{max-width:680px;margin:0 auto;color:var(--cp-muted);font-size:17px;}
+/* Layout */
+.cp-calc-root .cp-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;padding:28px 0 40px;align-items:start;}
+.cp-calc-root .cp-card{background:var(--cp-white);border:1px solid var(--cp-line);border-radius:18px;padding:26px;box-shadow:0 6px 24px rgba(27,36,27,.06);}
+.cp-calc-root .cp-card h2{font-size:26px;margin-bottom:6px;}
+.cp-calc-root .cp-card .cp-sub{color:var(--cp-muted);font-size:14px;margin-bottom:18px;}
+/* Controls */
+.cp-calc-root .cp-field{margin-bottom:20px;}
+.cp-calc-root .cp-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:600;font-size:15px;margin-bottom:8px;}
+.cp-calc-root .cp-label output{font-weight:700;color:var(--cp-green);font-size:15px;text-align:right;}
+.cp-calc-root .cp-hint{font-size:13px;color:var(--cp-muted);margin-top:6px;}
+.cp-calc-root select{width:100%;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23126800' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 16px center;border:1.5px solid #cfd6c8;border-radius:12px;padding:12px 42px 12px 14px;font-size:16px;color:var(--cp-ink);cursor:pointer;}
+.cp-calc-root select:focus,.cp-calc-root input:focus,.cp-calc-root button:focus-visible,.cp-calc-root a:focus-visible{outline:3px solid var(--cp-gold);outline-offset:2px;}
+.cp-calc-root input[type=range]{width:100%;accent-color:var(--cp-green);height:28px;margin:0;cursor:pointer;}
+.cp-calc-root .cp-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--cp-muted);margin-top:2px;}
+.cp-calc-root .cp-stepper{display:flex;align-items:center;gap:10px;}
+.cp-calc-root .cp-stepper button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--cp-green);background:#fff;color:var(--cp-green);font-size:22px;font-weight:700;cursor:pointer;line-height:1;}
+.cp-calc-root .cp-stepper button:hover{background:var(--cp-cream);}
+.cp-calc-root .cp-minus{display:inline-block;width:16px;height:3px;border-radius:2px;background:currentColor;vertical-align:middle;}
+.cp-calc-root .cp-stepper button[disabled]{opacity:.35;cursor:default;}
+.cp-calc-root .cp-stepper .cp-stepval{min-width:120px;text-align:center;font-weight:700;font-size:17px;}
+.cp-calc-root .cp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.cp-calc-root .cp-seg label{position:relative;display:block;cursor:pointer;}
+.cp-calc-root .cp-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;}
+.cp-calc-root .cp-seg span{display:block;text-align:center;border:1.5px solid #cfd6c8;border-radius:12px;padding:11px 6px;font-weight:600;font-size:15px;background:#fff;}
+.cp-calc-root .cp-seg input:checked+span{background:var(--cp-green);border-color:var(--cp-green);color:#fff;}
+.cp-calc-root .cp-seg input:focus-visible+span{outline:3px solid var(--cp-gold);outline-offset:2px;}
+.cp-calc-root .cp-seg small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px;}
+/* Course picks */
+.cp-calc-root details.cp-picks{border:1.5px dashed #c9b97a;border-radius:14px;padding:0;background:#fffdf5;margin-top:4px;}
+.cp-calc-root details.cp-picks summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;color:var(--cp-green);display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.cp-calc-root details.cp-picks summary::-webkit-details-marker{display:none;}
+.cp-calc-root details.cp-picks summary::after{content:'+';font-size:22px;line-height:1;}
+.cp-calc-root details.cp-picks[open] summary::after{content:'\2212';}
+.cp-calc-root .cp-picks-body{padding:0 16px 16px;}
+.cp-calc-root .cp-course{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--cp-line);cursor:pointer;}
+.cp-calc-root .cp-course input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--cp-green);flex:none;cursor:pointer;}
+.cp-calc-root .cp-course .cp-cname{font-weight:600;font-size:15px;}
+.cp-calc-root .cp-course .cp-cmeta{display:block;font-size:13px;color:var(--cp-muted);font-weight:400;}
+.cp-calc-root .cp-course .cp-cprice{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap;color:var(--cp-ink);}
+.cp-calc-root .cp-clear{background:none;border:none;color:var(--cp-green);text-decoration:underline;font-size:14px;cursor:pointer;padding:6px 0 0;}
+/* Results */
+.cp-calc-root .cp-results{position:sticky;top:16px;background:var(--cp-white);border:1px solid var(--cp-line);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(27,36,27,.08);}
+.cp-calc-root .cp-results-top{background:var(--cp-green);color:#fff;padding:24px 26px;}
+.cp-calc-root .cp-results-top h2{color:#fff;font-size:24px;margin-bottom:4px;}
+.cp-calc-root .cp-trip{color:#eaf4e4;font-size:14px;}
+.cp-calc-root .cp-totals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+.cp-calc-root .cp-total-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;}
+.cp-calc-root .cp-total-box.cp-primary{background:var(--cp-gold);border-color:var(--cp-gold);color:var(--cp-green-dark);}
+.cp-calc-root .cp-total-label{font-size:13px;font-weight:600;opacity:.9;}
+.cp-calc-root .cp-total-num{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-top:2px;}
+.cp-calc-root .cp-breakdown{padding:8px 26px 4px;}
+.cp-calc-root .cp-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--cp-line);}
+.cp-calc-root .cp-row .cp-rname{font-weight:600;font-size:15px;}
+.cp-calc-root .cp-row .cp-rnote{display:block;font-weight:400;font-size:12.5px;color:var(--cp-muted);margin-top:2px;}
+.cp-calc-root .cp-row .cp-ramt{font-weight:700;font-size:16px;white-space:nowrap;}
+.cp-calc-root .cp-row.cp-sum .cp-rname,.cp-calc-root .cp-row.cp-sum .cp-ramt{color:var(--cp-green);font-size:17px;}
+.cp-calc-root .cp-rounds{padding:12px 26px 0;font-size:13.5px;color:var(--cp-muted);}
+.cp-calc-root .cp-rounds strong{color:var(--cp-ink);}
+.cp-calc-root .cp-tip{margin:16px 26px 22px;background:var(--cp-cream);border-left:5px solid var(--cp-gold);border-radius:12px;padding:14px 16px;}
+.cp-calc-root .cp-tip h3{font-size:18px;margin-bottom:8px;}
+.cp-calc-root .cp-tip ul{margin:0;padding-left:18px;}
+.cp-calc-root .cp-tip li{font-size:14px;margin:5px 0;}
+.cp-calc-root .cp-excluded{font-weight:600;}
+/* Assumptions and CTA */
+.cp-calc-root .cp-assume{padding:0 0 36px;}
+.cp-calc-root .cp-assume details{background:#fff;border:1px solid var(--cp-line);border-radius:14px;padding:14px 18px;}
+.cp-calc-root .cp-assume summary{cursor:pointer;font-weight:700;color:var(--cp-green);}
+.cp-calc-root .cp-assume ul{margin:10px 0 0;padding-left:18px;color:var(--cp-muted);font-size:14px;}
+.cp-calc-root .cp-assume li{margin:5px 0;}
+.cp-calc-root .cp-cta{background:var(--cp-green);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:44px;}
+.cp-calc-root .cp-cta h2{color:#fff;font-size:30px;margin-bottom:10px;}
+.cp-calc-root .cp-cta p{max-width:600px;margin:0 auto 20px;color:#eaf4e4;}
+.cp-calc-root .cp-cta .cp-btn{font-size:16px;padding:13px 26px;}
+/* Footer */
+.cp-calc-root .cp-footer{background:var(--cp-ink);color:#f3efe2;padding:28px 0;}
+.cp-calc-root .cp-footer .cp-wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+.cp-calc-root .cp-footer a{color:#fff;text-decoration:none;}
+.cp-calc-root .cp-footer .cp-flinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;}
+.cp-calc-root .cp-footer .cp-flinks a:hover{color:var(--cp-gold);}
+.cp-calc-root .cp-footer .cp-fbrand{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-size:20px;font-weight:700;}
+.cp-calc-root .cp-footer .cp-fnote{width:100%;font-size:12.5px;color:#bfc7bb;margin-top:6px;}
+@media (max-width:860px){
+  .cp-calc-root .cp-grid{grid-template-columns:1fr;}
+  .cp-calc-root .cp-results{position:static;}
+  .cp-calc-root .cp-hero h1{font-size:32px;}
+}
+@media (max-width:480px){
+  .cp-calc-root .cp-wrap{padding:0 14px;}
+  .cp-calc-root .cp-card{padding:20px 16px;}
+  .cp-calc-root .cp-results-top{padding:20px 16px;}
+  .cp-calc-root .cp-breakdown,.cp-calc-root .cp-rounds{padding-left:16px;padding-right:16px;}
+  .cp-calc-root .cp-tip{margin-left:16px;margin-right:16px;}
+  .cp-calc-root .cp-totals{grid-template-columns:1fr;}
+  .cp-calc-root .cp-total-num{font-size:34px;}
+  .cp-calc-root .cp-hero{padding-top:28px;}
+  .cp-calc-root .cp-hero h1{font-size:28px;}
+  .cp-calc-root .cp-brand{font-size:19px;}
+  .cp-calc-root .cp-logo{width:48px;height:36px;}
+  .cp-calc-root .cp-seg span{font-size:14px;padding:10px 4px;}
+  .cp-calc-root .cp-cta{padding:28px 18px;}
+  .cp-calc-root .cp-cta h2{font-size:25px;}
+}
+
+/* Region picker */
+.cp-calc-root .cp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cp-calc-root select:disabled{background-color:#f4f1e6;color:var(--cp-muted);cursor:default;}
+/* Course info cards */
+.cp-calc-root .cp-course-item{border-top:1px solid var(--cp-line);}
+.cp-calc-root .cp-course{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:none;cursor:default;flex-wrap:wrap;}
+.cp-calc-root .cp-course-label{display:flex;align-items:flex-start;gap:10px;flex:1 1 200px;cursor:pointer;min-width:0;}
+.cp-calc-root .cp-ctext{min-width:0;}
+.cp-calc-root .cp-info{flex:none;}
+.cp-calc-root .cp-info-btn{list-style:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid var(--cp-green);color:var(--cp-green);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;}
+.cp-calc-root .cp-info-btn::-webkit-details-marker{display:none;}
+.cp-calc-root .cp-info-btn::after{content:none !important;}
+.cp-calc-root .cp-info[open] .cp-info-btn{background:var(--cp-green);color:#fff;}
+.cp-calc-root .cp-info-btn:focus-visible{outline:3px solid var(--cp-gold);outline-offset:2px;}
+.cp-calc-root .cp-info-card{flex-basis:100%;width:100%;margin:2px 0 12px;background:var(--cp-cream);border:1px solid #ecdcae;border-left:5px solid var(--cp-gold);border-radius:12px;padding:12px 14px;}
+.cp-calc-root .cp-course .cp-info{order:3;}
+.cp-calc-root .cp-course-item .cp-info-card[hidden]{display:none;}
+.cp-calc-root .cp-info-title{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:700;font-size:17px;margin-bottom:6px;}
+.cp-calc-root .cp-info-list{margin:0;}
+.cp-calc-root .cp-info-row{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:6px 0;border-top:1px solid #efe3bf;}
+.cp-calc-root .cp-info-row dt{font-weight:700;font-size:13px;color:var(--cp-green);}
+.cp-calc-root .cp-info-row dd{margin:0;font-size:13.5px;}
+@media (max-width:520px){
+  .cp-calc-root .cp-two{grid-template-columns:1fr;}
+  .cp-calc-root .cp-info-row{grid-template-columns:1fr;gap:2px;}
+}
+</style>
+</head>
+<body>
+<div class="cp-calc-root" id="cp-calc-root">
+
+  <header class="cp-header">
+    <div class="cp-wrap">
+      <a class="cp-brand" href="https://www.caddiesplaybook.com/"><img src="./logo.png" alt="The Caddie's Playbook" class="cp-logo" width="64" height="48"><span>The Caddie's Playbook</span></a>
+      <a class="cp-btn" href="https://www.caddiesplaybook.com/subscribe">Free Weekly Newsletter</a>
+    </div>
+  </header>
+
+  <section class="cp-hero">
+    <div class="cp-wrap">
+      <span class="cp-eyebrow">Trip planning tool</span>
+      <h1>Asia Golf Trip Budget Calculator</h1>
+      <p>Choose your country and region, trip length, rounds, group size and course level to see a per person and group estimate for green fees, caddies, tips, hotel and transfers.</p>
+    </div>
+  </section>
+
+  <main class="cp-wrap">
+    <div class="cp-grid">
+
+      <section class="cp-card" aria-labelledby="cp-controls-title">
+        <h2 id="cp-controls-title">Plan your trip</h2>
+        <p class="cp-sub">Your estimate updates as you change each option.</p>
+
+        <div class="cp-field">
+          <div class="cp-two">
+            <div>
+              <label class="cp-label" for="cp-country"><span>Country</span></label>
+              <select id="cp-country">
+                <option value="thailand">Thailand</option>
+                <option value="vietnam">Vietnam</option>
+                <option value="japan">Japan</option>
+                <option value="indonesia">Indonesia</option>
+                <option value="malaysia">Malaysia</option>
+                <option value="philippines">Philippines</option>
+              </select>
+            </div>
+            <div>
+              <label class="cp-label" for="cp-region"><span>Region</span></label>
+              <select id="cp-region"></select>
+            </div>
+          </div>
+          <p class="cp-hint" id="cp-region-hint"></p>
+        </div>
+
+        <div class="cp-field">
+          <label class="cp-label" for="cp-days"><span>Trip length</span><output id="cp-days-out" for="cp-days">5 days and 4 nights</output></label>
+          <input type="range" id="cp-days" min="3" max="14" step="1" value="5">
+          <div class="cp-scale"><span>3 days</span><span>14 days</span></div>
+        </div>
+
+        <div class="cp-field">
+          <label class="cp-label" for="cp-rounds"><span>Number of rounds</span><output id="cp-rounds-out" for="cp-rounds">3 rounds</output></label>
+          <input type="range" id="cp-rounds" min="1" max="10" step="1" value="3">
+          <div class="cp-scale"><span>1 round</span><span>10 rounds</span></div>
+        </div>
+
+        <div class="cp-field">
+          <span class="cp-label"><span>Group size</span></span>
+          <div class="cp-stepper">
+            <button type="button" id="cp-group-minus" aria-label="Fewer golfers"><span class="cp-minus" aria-hidden="true"></span></button>
+            <span class="cp-stepval" id="cp-group-out" aria-live="polite">4 golfers</span>
+            <button type="button" id="cp-group-plus" aria-label="More golfers">+</button>
+          </div>
+          <p class="cp-hint">1 to 8 golfers. Rooms are shared by 2, and each transfer vehicle takes up to 4 golfers with bags.</p>
+        </div>
+
+        <div class="cp-field">
+          <span class="cp-label"><span>Course tier</span></span>
+          <div class="cp-seg" role="radiogroup" aria-label="Course tier">
+            <label><input type="radio" name="cp-tier" value="value"><span>Value<small>Lower cost rounds</small></span></label>
+            <label><input type="radio" name="cp-tier" value="mid" checked><span>Mid range<small>Comfortable choice</small></span></label>
+            <label><input type="radio" name="cp-tier" value="champ"><span>Championship<small>Headline courses</small></span></label>
+          </div>
+          <p class="cp-hint">The tier also sets the hotel level used in the estimate.</p>
+        </div>
+
+        <details class="cp-picks" id="cp-picks">
+          <summary>Pick specific courses (optional)</summary>
+          <div class="cp-picks-body">
+            <p class="cp-hint" id="cp-picks-hint" style="margin:0 0 6px"></p>
+            <div id="cp-course-list"></div>
+            <button type="button" class="cp-clear" id="cp-clear">Clear course picks</button>
+          </div>
+        </details>
+      </section>
+
+      <aside class="cp-results" aria-live="polite" aria-labelledby="cp-results-title">
+        <div class="cp-results-top">
+          <h2 id="cp-results-title">Your estimate</h2>
+          <p class="cp-trip" id="cp-trip"></p>
+          <div class="cp-totals">
+            <div class="cp-total-box cp-primary">
+              <div class="cp-total-label">Per person</div>
+              <div class="cp-total-num" id="cp-pp">$0</div>
+            </div>
+            <div class="cp-total-box">
+              <div class="cp-total-label" id="cp-group-label">Whole group</div>
+              <div class="cp-total-num" id="cp-group-total">$0</div>
+            </div>
+          </div>
+        </div>
+        <div class="cp-breakdown">
+          <div class="cp-row"><div><span class="cp-rname">Green fees</span><span class="cp-rnote" id="cp-green-note"></span></div><span class="cp-ramt" id="cp-green">$0</span></div>
+          <div class="cp-row"><div><span class="cp-rname">Caddie and cart fees</span><span class="cp-rnote" id="cp-caddie-note"></span></div><span class="cp-ramt" id="cp-caddie">$0</span></div>
+          <div class="cp-row"><div><span class="cp-rname">Caddie tips</span><span class="cp-rnote" id="cp-tip-note"></span></div><span class="cp-ramt" id="cp-tips">$0</span></div>
+          <div class="cp-row"><div><span class="cp-rname">Hotel</span><span class="cp-rnote" id="cp-hotel-note"></span></div><span class="cp-ramt" id="cp-hotel">$0</span></div>
+          <div class="cp-row"><div><span class="cp-rname">Airport and course transfers</span><span class="cp-rnote" id="cp-transfer-note"></span></div><span class="cp-ramt" id="cp-transfer">$0</span></div>
+          <div class="cp-row cp-sum"><span class="cp-rname">Total per person</span><span class="cp-ramt" id="cp-sum">$0</span></div>
+        </div>
+        <p class="cp-rounds" id="cp-rounds-used"></p>
+        <div class="cp-tip">
+          <h3 id="cp-tip-title">Good to know</h3>
+          <ul id="cp-tip-list"></ul>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="cp-assume">
+      <details>
+        <summary>How this estimate is worked out</summary>
+        <ul>
+          <li>All amounts are in US dollars and rounded to the nearest dollar. Local prices were converted at rates from December 28, 2026.</li>
+          <li>Golf fees come from rates checked in December 2026, mostly weekday or standard visitor rates for 18 holes. Weekend and holiday rates are often higher. Open Info beside a course to see its checked fee, caddie and cart rules and drive time.</li>
+          <li>Hotel, airport transfer and course transfer figures are planning estimates. Two golfers share a room, and a golfer travelling alone pays for the whole room.</li>
+          <li>Each transfer vehicle is assumed to take up to 4 golfers with golf bags, so groups of 5 to 8 use two vehicles.</li>
+          <li>If you pick specific courses, your rounds rotate through those courses in the order listed.</li>
+          <li>Flights, meals, drinks, club rental and travel insurance are not included.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="cp-cta">
+      <h2>Get Asia golf trip costs every week</h2>
+      <p>Join the free weekly newsletter from The Caddie's Playbook for checked green fees, course guides and ready made itineraries across Asia.</p>
+      <a class="cp-btn" href="https://www.caddiesplaybook.com/subscribe">Subscribe free</a>
+    </section>
+  </main>
+
+  <footer class="cp-footer">
+    <div class="cp-wrap">
+      <a class="cp-fbrand" href="https://www.caddiesplaybook.com/">The Caddie's Playbook</a>
+      <nav class="cp-flinks" aria-label="Footer">
+        <a href="https://www.caddiesplaybook.com/">Home</a>
+        <a href="https://www.caddiesplaybook.com/subscribe">Free Weekly Newsletter</a>
+      </nav>
+      <p class="cp-fnote">Your insider guide to golf travel in Asia. Estimates are for planning only, so check live prices before you book.</p>
+    </div>
+  </footer>
+
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("cp-calc-root");
+  if (!root) return;
+
+  // Exchange rates, US dollars to local currency, December 28, 2026.
+  var FX = { THB: 34.00, VND: 25920, JPY: 161.92, IDR: 18439, MYR: 4.159, PHP: 64.12 };
+  function usd(amount, cur) { return cur ? amount / FX[cur] : amount; }
+  function local(amount, cur) {
+    var sym = { THB: "THB ", VND: "VND ", JPY: "yen ", IDR: "IDR ", MYR: "RM", PHP: "PHP " }[cur] || "";
+    var n = Math.round(amount * 100) / 100;
+    return sym + n.toLocaleString("en-US");
+  }
+
+  // Each region holds its own courses, tier defaults, hotel rates and transfer costs.
+  // Course fields: green, caddie, cart, extra in local currency (USD when cur is null).
+  // included: caddie and cart are inside the green figure. cartIncluded: cart is inside the green figure.
+  // gf: the plain green fee in local currency when the checked figure bundles extras.
+  var REGIONS = {
+    huahin: {
+      country: "thailand", name: "Hua Hin", cur: "THB",
+      hint: "Hua Hin is about 3 hours by road from Bangkok Suvarnabhumi airport.",
+      tiers: {
+        value: { green: 1850, caddie: 375, cart: 650, hotel: 50, label: "Palm Hills and Sea Pines average" },
+        mid:   { green: 2400, caddie: 350, cart: 850, hotel: 100, label: "Springfield Royal Country Club" },
+        champ: { green: 4325, caddie: 400, cart: 800, hotel: 160, label: "Pineapple Valley and Black Mountain average" }
+      },
+      tip: 400, airport: 135, course: 35,
+      courses: [
+        { id: "hh_royal", name: "Royal Hua Hin Golf Course", green: 1300, caddie: 375, cart: 650, est: true, policy: "Caddie compulsory. Caddie and cart fees are not listed separately, so the Hua Hin value course average is used: caddie about 375 THB, cart about 650 THB.", drive: "About 5 minutes from central Hua Hin.", note: "Thailand's oldest course, opened in 1924, right beside the town centre." },
+        { id: "hh_seapines", name: "Sea Pines Golf Course", green: 1700, caddie: 400, cart: 600, policy: "Caddie compulsory, 400 THB. Cart optional, 600 THB.", drive: "About 20 minutes from central Hua Hin.", note: "The only Hua Hin course with holes right beside the beach, so wind can change how it plays." },
+        { id: "hh_lakeview", name: "Lake View Resort and Golf Club", green: 1700, caddie: 375, cart: 650, est: true, policy: "Caddie compulsory. Caddie and cart fees are not listed separately, so the Hua Hin value course average is used: caddie about 375 THB, cart about 650 THB.", drive: "Drive time not confirmed.", note: "A budget friendly 36 hole resort for groups that want to spend less." },
+        { id: "hh_palm", name: "Palm Hills Golf Club", green: 2000, caddie: 350, cart: 700, policy: "Caddie compulsory, 350 THB. Cart optional, 700 THB.", drive: "About 10 minutes from central Hua Hin.", note: "Hua Hin's first international standard course, with wide palm lined fairways and fast greens." },
+        { id: "hh_springfield", name: "Springfield Royal Country Club", green: 2400, caddie: 350, cart: 850, policy: "Caddie compulsory, 350 THB. Cart optional, 850 THB.", drive: "About 30 minutes from central Hua Hin.", note: "A Jack Nicklaus design and a lower cost round than the headline Hua Hin courses." },
+        { id: "hh_majestic", name: "Majestic Creek Golf and Resort", green: 2400, caddie: 350, cart: 850, est: true, policy: "Caddie compulsory. Caddie and cart fees are not listed separately, so the Springfield figures are used: caddie 350 THB, cart 850 THB.", drive: "About 40 minutes from central Hua Hin.", note: "A mid priced 27 hole course that works well as a value swap." },
+        { id: "hh_pineapple", name: "Pineapple Valley, formerly Banyan", green: 4150, caddie: 400, cart: 850, policy: "Caddie compulsory, 400 THB. Cart optional, 850 THB.", drive: "About 15 minutes from central Hua Hin.", note: "One of the two headline Hua Hin rounds. Search for the new name when you book." },
+        { id: "hh_blackmountain", name: "Black Mountain Golf Club", green: 4500, caddie: 400, cart: 750, policy: "Caddie compulsory, 400 THB. Cart compulsory, 750 THB, one golfer per cart.", drive: "About 30 minutes from central Hua Hin.", note: "The Hua Hin splurge round, a 27 hole layout in the foothills west of town." }
+      ],
+      tips: [
+        "Caddies are compulsory in Hua Hin, and the caddie fee is paid at the pro shop on top of the green fee.",
+        "Tip your caddie 400 to 500 THB in cash after an 18 hole round.",
+        "The cart is compulsory at Black Mountain and optional at most other Hua Hin courses, so walking can save money.",
+        "November to February is the cooler, drier high season, so book morning tee times early."
+      ]
+    },
+    phuket: {
+      country: "thailand", name: "Phuket", cur: "THB",
+      hint: "Phuket suits a beach holiday with golf added.",
+      tiers: {
+        value: { green: 3200, caddie: 0, cart: 0, included: true, hotel: 77, label: "Blue Canyon Lakes Course" },
+        mid:   { green: 3750, caddie: 0, cart: 0, included: true, hotel: 108, label: "Mission Hills Phuket" },
+        champ: { green: 4750, caddie: 0, cart: 0, included: true, hotel: 201, label: "Red Mountain Phuket" }
+      },
+      tip: 400, airport: 88, course: 30,
+      courses: [
+        { id: "pk_bclakes", name: "Blue Canyon Country Club, Lakes Course", green: 3200, included: true, policy: "Rate includes the caddie and cart.", drive: "About 16 minutes from Phuket airport.", note: "The lower priced of the two Blue Canyon courses." },
+        { id: "pk_lochpalm", name: "Loch Palm Golf Club", green: 3850, included: true, cartExtra: true, policy: "Rate includes the caddie. The cart is extra and its fee was not listed, so it is not included here.", drive: "About 50 minutes from Phuket airport and about 18 minutes from Patong.", note: "The closest course to Patong, a relaxed round before a flight." },
+        { id: "pk_mission", name: "Mission Hills Phuket Golf Resort", green: 3750, included: true, policy: "Rate includes the caddie and cart.", drive: "About 16 minutes from Phuket airport.", note: "A Jack Nicklaus course close to the airport." },
+        { id: "pk_bccanyon", name: "Blue Canyon Country Club, Canyon Course", green: 4600, included: true, policy: "Rate includes the caddie and cart.", drive: "About 16 minutes from Phuket airport.", note: "Hosted the Johnnie Walker Classic in 1994, 1998 and 2007." },
+        { id: "pk_redmountain", name: "Red Mountain Golf Club", green: 4750, included: true, policy: "Rate includes the caddie and cart.", drive: "About 55 minutes from Phuket airport and about 35 minutes from Patong.", note: "Carved through an old tin mine, the most dramatic round on the island." }
+      ],
+      tips: [
+        "Caddies are part of the round in Phuket, and most listed rates include the caddie.",
+        "Tip your caddie about 400 to 600 THB in cash after the round.",
+        "December to March is the main season, so book morning tee times early.",
+        "Laguna Phuket is left out because its listed rate was only valid until December 31, 2026."
+      ]
+    },
+    bangkok: {
+      country: "thailand", name: "Bangkok", cur: "THB",
+      hint: "Bangkok works if the group wants city hotels and courses within a drive.",
+      tiers: {
+        value: { green: 2700, caddie: 0, cart: 0, included: true, hotel: 30, label: "Lam Luk Ka Country Club weekday" },
+        mid:   { green: 4500, caddie: 0, cart: 0, included: true, hotel: 85, label: "Riverdale Golf Club weekday" },
+        champ: { green: 5750, caddie: 0, cart: 0, included: true, hotel: 190, label: "Nikanti and Alpine weekday average" }
+      },
+      tip: 400, airport: 50, course: 40,
+      courses: [
+        { id: "bk_lamlukka", name: "Lam Luk Ka Country Club", green: 2700, included: true, policy: "Weekday rate includes the green fee, caddie and cart.", drive: "Drive time not confirmed.", note: "The lowest weekday rate on the checked Bangkok list." },
+        { id: "bk_suwan", name: "Suwan Golf and Country Club", green: 3150, included: true, policy: "Weekday rate includes the green fee, caddie and cart.", drive: "Drive time not confirmed.", note: "A lower cost Bangkok round for groups watching the budget." },
+        { id: "bk_riverdale", name: "Riverdale Golf Club", green: 4500, included: true, policy: "Weekday rate includes the green fee, caddie and cart.", drive: "About 30 minutes north of central Bangkok.", note: "Often picked as good value among the better Bangkok courses." },
+        { id: "bk_nikanti", name: "Nikanti Golf Club", green: 5500, included: true, policy: "Weekday all inclusive rate, with green fee, caddie and cart.", drive: "About 45 minutes west of central Bangkok.", note: "A links style course and one of the standout top tier rounds near Bangkok." },
+        { id: "bk_alpine", name: "Alpine Golf and Sports Club", green: 6000, included: true, policy: "Weekday rate includes the green fee, caddie and cart.", drive: "About 50 minutes north of central Bangkok.", note: "A parkland course and one of the headline Bangkok rounds." }
+      ],
+      tips: [
+        "Bangkok rates listed here include the green fee, caddie and cart, and weekend rates are higher.",
+        "Tip your caddie in cash after the round. At top Bangkok clubs tips of 700 to 1,000 THB are common.",
+        "Bangkok traffic is heavy, so allow extra time for morning tee times.",
+        "Thai Country Club is listed as temporarily closed, so it is not included here."
+      ]
+    },
+    chiangmai: {
+      country: "thailand", name: "Chiang Mai", cur: "THB",
+      hint: "Chiang Mai has mountain courses in the north, many within an hour of the Old City.",
+      tiers: {
+        value: { green: 3050, caddie: 300, cart: 600, hotel: 25, label: "North Hill Golf Club" },
+        mid:   { green: 3170, caddie: 400, cart: 800, hotel: 35, label: "Mae Jo Golf Club and Resort" },
+        champ: { green: 4730, caddie: 400, cart: 800, hotel: 60, label: "Alpine Golf Resort Chiang Mai" }
+      },
+      tip: 400, airport: 30, course: 35,
+      courses: [
+        { id: "cm_panorama", name: "Gassan Panorama Golf Club", green: 2530, caddie: 300, cart: 750, policy: "Caddie 300 THB. Cart 750 THB.", drive: "About 50 minutes from the Old City.", note: "A lakeside championship course in Lamphun with the lowest all in price on the checked list." },
+        { id: "cm_royal", name: "The Royal Chiang Mai Golf Club", green: 2640, caddie: 370, cart: 700, policy: "Caddie 370 THB. Cart 700 THB.", drive: "About 35 minutes from the Old City.", note: "A links style championship course north of the city." },
+        { id: "cm_northhill", name: "North Hill Golf Club", green: 3050, caddie: 300, cart: 600, policy: "Caddie 300 THB. Cart 600 THB.", drive: "About 15 minutes from the Old City.", note: "Close to town, with a lower green fee." },
+        { id: "cm_maejo", name: "Mae Jo Golf Club and Resort", green: 3170, caddie: 400, cart: 800, policy: "Caddie 400 THB. Cart 800 THB.", drive: "About 25 minutes from the Old City.", note: "Close to town and easy to fit into a short stay." },
+        { id: "cm_highlands", name: "Chiangmai Highlands Golf and Spa Resort", green: 3310, caddie: 400, cart: 750, policy: "Caddie 400 THB. Cart 750 THB.", drive: "About 30 minutes from the Old City.", note: "A championship course known for mountain views." },
+        { id: "cm_summit", name: "Summit Green Valley Country Club", green: 4200, caddie: 400, cart: 850, policy: "Caddie 400 THB. Cart 850 THB.", drive: "About 25 minutes from the Old City.", note: "A championship course in Mae Rim, close to town." },
+        { id: "cm_alpine", name: "Alpine Golf Resort Chiang Mai", green: 4730, caddie: 400, cart: 800, policy: "Caddie 400 THB. Cart 800 THB.", drive: "About 40 minutes from the Old City.", note: "A championship valley course and the top priced round on the checked list." }
+      ],
+      tips: [
+        "Chiang Mai prices here are 2026 and 2027 high season rates, with caddie and cart listed separately.",
+        "Tip your caddie in cash after the round, as elsewhere in Thailand.",
+        "November to February is the cooler high season in the north.",
+        "Hotel prices in Chiang Mai are among the lowest of the hubs in this calculator."
+      ]
+    },
+    danang: {
+      country: "vietnam", name: "Da Nang and Hoi An", cur: null,
+      hint: "Da Nang has beachfront hotels and mountain, parkland and links courses nearby.",
+      tiers: {
+        value: { green: 125, caddie: 0, cart: 0, included: true, hotel: 40, label: "Laguna Golf Lang Co" },
+        mid:   { green: 175, caddie: 0, cart: 0, included: true, hotel: 50, label: "Legend Da Nang weekday rate" },
+        champ: { green: 353, caddie: 0, cart: 0, included: true, hotel: 75, label: "Hoiana Shores 2027 rate" }
+      },
+      tip: 20, airport: 60, course: 60,
+      courses: [
+        { id: "dn_langco", name: "Laguna Golf Lang Co", green: 125, included: true, policy: "Weekday rate includes the caddie and shared cart.", drive: "About 1 hour to 1 hour and 30 minutes from Da Nang city centre.", note: "A Nick Faldo design between the coast and the mountains." },
+        { id: "dn_vinpearl", name: "Vinpearl Golf Nam Hoi An", green: 160, included: true, policy: "Weekday rate includes the caddie and shared cart.", drive: "Drive time not confirmed.", note: "A resort course south of Hoi An." },
+        { id: "dn_legend", name: "Legend Da Nang Golf Resort", green: 175, included: true, policy: "Weekday rate includes the caddie and shared cart. Weekends are about $210.", drive: "About 15 to 16 km from Da Nang city centre, roughly 20 minutes.", note: "Formerly BRG Da Nang, with Nicklaus and Norman courses near Non Nuoc Beach." },
+        { id: "dn_bana", name: "Ba Na Hills Golf Club", green: 180, included: true, policy: "Weekday rate includes the caddie and shared cart.", drive: "About 30 to 40 minutes from Da Nang.", note: "A Luke Donald design in the foothills of Ba Na, with night golf available." },
+        { id: "dn_montgomerie", name: "Montgomerie Links", green: 185, included: true, policy: "Rate includes the caddie and shared cart.", drive: "About 15 to 16 km from Da Nang city centre, roughly 20 minutes.", note: "A Colin Montgomerie links style course between Da Nang and Hoi An." },
+        { id: "dn_hoiana", name: "Hoiana Shores Golf Club", green: 353, included: true, policy: "2027 club rate includes the green fee, shared cart and private caddie.", drive: "About 45 minutes south of Da Nang airport and about 15 minutes from Hoi An.", note: "A Robert Trent Jones Jr links on the East Sea, ranked in Golf World's 2026 Top 100 public courses." }
+      ],
+      tips: [
+        "Each golfer usually has a personal caddie, and the caddie and shared cart are normally included in the booking.",
+        "Tip your caddie 400,000 to 600,000 VND in cash after the round, about $16 to $24.",
+        "Play on weekdays if you can. Legend Da Nang is about $175 on weekdays and $210 on weekends.",
+        "February to May is the best window for Da Nang, while October and November bring heavier rain."
+      ]
+    },
+    hcmc: {
+      country: "vietnam", name: "Ho Chi Minh City", cur: "VND",
+      hint: "Ho Chi Minh City courses range from the city itself to the coast at Ho Tram.",
+      tiers: {
+        value: { green: 2430000, caddie: 0, cart: 0, included: true, hotel: 25, label: "Long Thanh Golf Club 2027 weekday" },
+        mid:   { green: 2550000, caddie: 0, cart: 0, included: true, hotel: 40, label: "Song Be Golf Resort weekday" },
+        champ: { green: 5850000, caddie: 0, cart: 0, included: true, hotel: 75, label: "The Bluffs Ho Tram weekday" }
+      },
+      tip: 500000, airport: 40, course: 50,
+      courses: [
+        { id: "hc_longthanh", name: "Long Thanh Golf Club", green: 2430000, included: true, policy: "2027 weekday visitor rate includes the green fee, caddie, shared buggy and a meal voucher.", drive: "About 40 minutes by car from central Ho Chi Minh City.", note: "Two 18 hole courses by Ron Fream, and host of the 2027 Vietnam Golf Championship." },
+        { id: "hc_tansonnhat", name: "Tan Son Nhat Golf Course", green: 2487000, included: true, policy: "Rate includes the green fee, caddie, shared cart and food. A cart of your own is 800,000 VND on weekdays.", drive: "Inside the city, the closest course to the centre in the checked guide.", note: "36 holes with night golf, so an evening round is an option." },
+        { id: "hc_songbe", name: "Song Be Golf Resort", green: 2550000, included: true, policy: "Weekday visitor rate includes the green fee, caddie, shared cart, lunch and insurance.", drive: "Drive time not confirmed.", note: "A 27 hole resort with rooms and a golf academy." },
+        { id: "hc_bluffs", name: "The Bluffs Grand Ho Tram", green: 5850000, included: true, policy: "Weekday rate includes the caddie and cart.", drive: "About 2 hours and 50 minutes by road from Ho Chi Minh City.", note: "A Greg Norman course on the coast, the round many visitors fly in for." }
+      ],
+      tips: [
+        "Most Ho Chi Minh City rates include the caddie and a shared cart.",
+        "Tip your caddie 400,000 to 600,000 VND in cash after the round.",
+        "The Bluffs is a long drive, so consider staying near Ho Tram if you play it.",
+        "Weekend rates are higher, especially for early tee times."
+      ]
+    },
+    tokyo: {
+      country: "japan", name: "Tokyo and Hakone area", cur: "JPY",
+      hint: "Tokyo has almost no full size courses, so visitors day trip to nearby courses, Hakone or the Izu coast.",
+      tiers: {
+        value: { green: 8990, caddie: 0, cart: 0, included: true, hotel: 132, label: "Tokyowan Country Club weekday" },
+        mid:   { green: 13990, caddie: 0, cart: 0, included: true, hotel: 285, label: "Narashino Country Club weekday" },
+        champ: { green: 47800, caddie: 0, cart: 0, included: true, hotel: 371, label: "Kawana Fuji Course weekday visitor rate" }
+      },
+      tip: 0, airport: 470, course: 150,
+      courses: [
+        { id: "tk_tokyowan", name: "Tokyowan Country Club", green: 8990, included: true, policy: "Self play only.", drive: "About 5 minutes by club bus from Nagaura Station in Chiba.", note: "A flat, wide course and one of the best value rounds near Tokyo." },
+        { id: "tk_oshima", name: "Kawana Hotel Golf Course, Oshima Course", green: 12300, included: true, policy: "Self play with a navigation cart.", drive: "In Ito on the Izu coast, southwest of Tokyo.", note: "The Kawana course that can be played as a day visit." },
+        { id: "tk_sobu", name: "Tokyo Sobu Country Club", green: 13490, included: true, policy: "Caddie optional.", drive: "About 10 to 15 minutes by club bus from Hachioji Minamino or Mejirodai Station.", note: "Inside Tokyo itself, and single players can sometimes join a group." },
+        { id: "tk_narashino", name: "Narashino Country Club", green: 13990, included: true, policy: "Caddie optional. Rate is for self play in a group of four.", drive: "About 10 minutes by club bus from Chiba New Town Chuo Station.", note: "Hosted the ZOZO Championship in 2019 and from 2021 to 2024." },
+        { id: "tk_hakone", name: "Hakone Lakeside Golf Course", green: 15500, caddie: 0, cart: 0, cartIncluded: true, caddieRate: 19900, policy: "Self play with a riding cart, 15,500 yen on weekdays. With a caddie and riding cart it is 19,900 yen. Small groups pay extra.", drive: "In Hakone, southwest of Tokyo.", note: "A visitor friendly Hakone course with published visitor rates." },
+        { id: "tk_fuji", name: "Kawana Hotel Golf Course, Fuji Course", green: 47800, included: true, policy: "Played on foot with a course attendant. A stay at Kawana Hotel is required.", drive: "In Ito on the Izu coast, southwest of Tokyo.", note: "A Charles Alison course with views of Mount Fuji and the Pacific." }
+      ],
+      tips: [
+        "Tipping is generally not customary in Japan, including for golf caddies, so no tip is included.",
+        "A Japanese round is often a full day, with a sit down lunch after nine holes.",
+        "Courses near Tokyo are usually 50 to 90 minutes from the city, often by train plus a club shuttle.",
+        "The Kawana Fuji Course requires a stay at Kawana Hotel, and small groups pay extra at Kawana. That surcharge is not included here."
+      ]
+    },
+    hokkaido: {
+      country: "japan", name: "Hokkaido (Niseko and Rusutsu)", cur: "JPY",
+      hint: "Hokkaido golf runs from late April to late October, with resort courses around Niseko.",
+      tiers: {
+        value: { green: 7200, caddie: 0, cart: 0, included: true, hotel: 111, label: "Niseko Village Golf Course weekday, May, June and September" },
+        mid:   { green: 8600, caddie: 0, cart: 0, included: true, hotel: 150, label: "Rusutsu Resort weekday, May to July" },
+        champ: { green: 11000, caddie: 0, cart: 0, included: true, hotel: 220, label: "Hanazono Golf weekday, June to October" }
+      },
+      tip: 0, airport: 494, course: 60,
+      courses: [
+        { id: "hk_nisekovillage", name: "Niseko Village Golf Course", green: 7200, included: true, policy: "Visitor fee for May, June and September. July and August weekdays are 8,400 yen. Groups of two pay a surcharge.", drive: "Inside Niseko Village, next to Hilton Niseko Village.", note: "A resort course with views of Mount Yotei." },
+        { id: "hk_rusutsu", name: "Rusutsu Resort Golf 72", green: 8600, included: true, policy: "Weekday rate for May 16 to July 10 and August 17 to September 23, tax and green fee included. Peak July and August weekdays are 10,700 yen.", drive: "At Rusutsu Resort, between New Chitose airport and Niseko.", note: "A 72 hole resort, with the Tower Course designed by Jumbo Ozaki." },
+        { id: "hk_hanazono", name: "Hanazono Golf", green: 11000, included: true, policy: "Visitor weekday rate for June 1 to October 31, tax included, per person in a group of four. Groups of two pay a surcharge.", drive: "At Hanazono Resort in Niseko.", note: "A resort course beside Park Hyatt Niseko Hanazono." }
+      ],
+      tips: [
+        "Tipping is generally not customary in Japan, so no tip is included.",
+        "Hokkaido courses close for winter. The 2026 season ran from late April to late October.",
+        "Summer in Niseko is cooler than Tokyo, with daytime highs near 25 degrees Celsius.",
+        "Small groups often pay a surcharge in Japan, which is not included here."
+      ]
+    },
+    bali: {
+      country: "indonesia", name: "Bali", cur: "IDR",
+      hint: "Based on Handara and New Kuta Golf. Bali National Golf Club has been closed since May 2025.",
+      tiers: {
+        value: { green: 2200000, caddie: 0, cart: 0, included: true, hotel: 48, label: "Handara Golf and Resort published rate" },
+        mid:   { green: 2400000, caddie: 0, cart: 0, included: true, hotel: 115, label: "Handara and New Kuta average" },
+        champ: { green: 2600000, caddie: 0, cart: 0, included: true, hotel: 236, label: "New Kuta Golf foreign visitor rate" }
+      },
+      tip: 200000, airport: 50, course: 40,
+      courses: [
+        { id: "bl_handara", name: "Handara Golf and Resort", green: 2200000, included: true, policy: "Published rate includes the green fee, shared cart, caddie, insurance and 11% tax. Caddie compulsory.", drive: "About 2 to 3 hours from Bali airport, in the Bedugul highlands.", note: "Bali's oldest course, set in a volcanic caldera about 1,140 m up." },
+        { id: "bl_newkuta", name: "New Kuta Golf", green: 2600000, included: true, policy: "Foreign visitor rate includes the green fee, cart, caddie, insurance and tax.", drive: "About 20 minutes from Bali airport.", note: "A links style course on the cliffs above Dreamland." }
+      ],
+      tips: [
+        "Caddies are compulsory, and rates usually include the shared cart, caddie, insurance and tax.",
+        "Handara asks for a minimum caddie tip of 200,000 IDR per player per round.",
+        "Handara is far from the south coast, so arrange a driver or stay nearby the night before.",
+        "Bali National Golf Club in Nusa Dua is closed, so check that a package does not include it."
+      ]
+    },
+    kl: {
+      country: "malaysia", name: "Kuala Lumpur", cur: "MYR",
+      hint: "Based on Kuala Lumpur and Klang Valley clubs, with weekday visitor rates.",
+      tiers: {
+        value: { green: 178.20, caddie: 91.80, cart: 0, cartIncluded: true, hotel: 35, label: "Kelab Golf Seri Selangor" },
+        mid:   { green: 400, caddie: 0, cart: 0, included: true, hotel: 55, label: "Tropicana weekday package" },
+        champ: { green: 1102, caddie: 120, cart: 150, hotel: 102, label: "KLGCC international visitor rate" }
+      },
+      tip: 40, airport: 100, course: 40,
+      courses: [
+        { id: "kl_seri", name: "Kelab Golf Seri Selangor", green: 178.20, caddie: 91.80, cart: 0, cartIncluded: true, policy: "Weekday rate includes the green fee, sharing buggy, insurance and tax. Caddie compulsory, 91.80 RM.", drive: "In Petaling Jaya, west of central Kuala Lumpur.", note: "A public course and one of the cheapest weekday rounds in the Klang Valley." },
+        { id: "kl_glenmarie", name: "Glenmarie Golf and Country Club", green: 338, caddie: 69, cart: 0, cartIncluded: true, policy: "Visitor rate includes the green fee, twin sharing buggy, insurance and tax. Caddie compulsory, 138 RM, or 69 RM each when two golfers share.", drive: "Minutes from Subang airport in Shah Alam.", note: "36 holes across the Garden and Valley courses." },
+        { id: "kl_tropicana", name: "Tropicana Golf and Country Resort", green: 400, included: true, policy: "Weekday package includes the green fee, sharing buggy, caddie and insurance.", drive: "In Petaling Jaya, close to central Petaling Jaya.", note: "A 27 hole property with the East Course designed by Graham Marsh." },
+        { id: "kl_kotapermai", name: "Kota Permai Golf and Country Club", green: 432, caddie: 194.40, cart: 183.60, extra: 5.95, policy: "Green fee only. Visitor buggy 183.60 RM, caddie 194.40 RM, insurance 5.95 RM. Cart and caddie compulsory.", drive: "In Kota Kemuning, Shah Alam.", note: "Closed on Mondays except public holidays." },
+        { id: "kl_klgcc", name: "Kuala Lumpur Golf and Country Club", green: 1102, caddie: 120, cart: 150, policy: "International visitor green fee 1,000 RM plus the 102 RM West Course surcharge. Buggy 150 RM twin sharing, caddie 120 RM, caddies compulsory.", drive: "In Bukit Kiara, inside Kuala Lumpur.", note: "The tournament course that hosts the Maybank Championship." }
+      ],
+      tips: [
+        "Caddies are compulsory at most Klang Valley clubs, and some rates include the buggy but not the caddie.",
+        "Where caddies work, one caddie often serves two golfers. A tip of RM30 to RM50 per golfer is a common guide.",
+        "Royal Selangor Golf Club is for members and their guests only, so it is not in this calculator.",
+        "Kuala Lumpur is hot and humid all year, so early tee times are the most comfortable."
+      ]
+    },
+    manila: {
+      country: "philippines", name: "Manila", cur: "PHP",
+      hint: "Manila golf is split between the city and the Cavite and Batangas courses to the south.",
+      tiers: {
+        value: { green: 1700, caddie: 500, cart: 1000, extra: 30, hotel: 32, label: "Club Intramuros Golf Course foreign visitor rate" },
+        mid:   { green: 3600, caddie: 750, cart: 600, extra: 400, hotel: 43, label: "Mount Malarayat foreign visitor weekday rate" },
+        champ: { green: 10750, caddie: 0, cart: 0, included: true, hotel: 98, label: "Manila Southwoods tourist program" }
+      },
+      tip: 300, airport: 220, course: 80,
+      courses: [
+        { id: "mn_intramuros", name: "Club Intramuros Golf Course", green: 1700, caddie: 500, cart: 1000, extra: 30, policy: "Foreign visitor day golf green fee 1,700 PHP. Caddie 500 PHP, golf cart 1,000 PHP, insurance 30 PHP.", drive: "In Intramuros, central Manila.", note: "A public course in the historic walled city, open to all golfers." },
+        { id: "mn_splendido", name: "Splendido Taal Golf and Country Club", green: 2100, caddie: 650, cart: 1000, est: true, policy: "Weekday green fee 2,100 PHP. Visitors without membership are welcome. Caddie and cart fees are not listed, so Manila estimates are used: caddie about 650 PHP, cart about 1,000 PHP.", drive: "In Laurel, Batangas, south of Manila.", note: "A visitor friendly course near Taal, with lower weekday fees." },
+        { id: "mn_eastridge", name: "Eastridge Golf Club", green: 2650, caddie: 650, cart: 1000, est: true, policy: "Weekday price 2,650 PHP, guest policy open. Caddie and cart fees are not listed, so Manila estimates are used: caddie about 650 PHP, cart about 1,000 PHP.", drive: "In Binangonan, Rizal, east of Manila.", note: "A parkland course in the hills of Rizal." },
+        { id: "mn_malarayat", name: "Mount Malarayat Golf and Country Club", green: 3600, caddie: 750, cart: 600, extra: 400, policy: "Foreign visitor weekday green fee 3,600 PHP with insurance. Caddie 750 PHP, twin sharing cart 1,200 PHP per cart. Required food consumable 400 PHP.", drive: "In Lipa City, Batangas, about 2 hours south of Manila.", note: "A Robert Trent Jones Jr course at the foot of the Malarayat range." },
+        { id: "mn_southwoods", name: "Manila Southwoods Golf and Country Club", green: 10750, included: true, policy: "Tourist program for non residents, weekdays only: 10,750 PHP includes the green fee, caddie fee and a shared cart. Legends Course only.", drive: "About 1 hour and 10 minutes to 1 hour and 30 minutes south of Manila.", note: "Two Jack Nicklaus courses, named the top course in the Philippines by Golf Digest in 2020." }
+      ],
+      tips: [
+        "Caddies are used at all Philippine courses and are generally not optional.",
+        "A caddie tip of about 300 PHP per 18 holes is a common recommendation.",
+        "Manila traffic is heavy, so allow plenty of time for morning tee times.",
+        "November to April is the dry season and the best time for golf around Manila."
+      ]
+    }
+  };
+
+  var COUNTRIES = [
+    { id: "thailand", name: "Thailand", regions: ["huahin", "phuket", "bangkok", "chiangmai"] },
+    { id: "vietnam", name: "Vietnam", regions: ["danang", "hcmc"] },
+    { id: "japan", name: "Japan", regions: ["tokyo", "hokkaido"] },
+    { id: "indonesia", name: "Indonesia", regions: ["bali"] },
+    { id: "malaysia", name: "Malaysia", regions: ["kl"] },
+    { id: "philippines", name: "Philippines", regions: ["manila"] }
+  ];
+
+  var TIER_NAMES = { value: "Value", mid: "Mid range", champ: "Championship" };
+  var CHECKED = "Checked Dec 2026";
+  var state = { country: "thailand", region: "huahin", days: 5, rounds: 3, group: 4, tier: "mid", picks: [] };
+
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function clamp(n, lo, hi) { n = Math.round(Number(n)); if (isNaN(n)) n = lo; return Math.max(lo, Math.min(hi, n)); }
+  function nightsText(d) { var n = d - 1; return d + " days and " + n + (n === 1 ? " night" : " nights"); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function region() { return REGIONS[state.region]; }
+  function countryOf(id) { for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].id === id) return COUNTRIES[i]; return COUNTRIES[0]; }
+
+  function priceOf(c, reg) {
+    var cur = reg.cur;
+    return {
+      green: usd(c.green || 0, cur),
+      caddie: usd((c.caddie || 0) + (c.cart || 0) + (c.extra || 0), cur),
+      included: !!c.included,
+      cartIncluded: !!c.cartIncluded
+    };
+  }
+
+  function roundPlan() {
+    var reg = region();
+    var tier = reg.tiers[state.tier];
+    var plan = [];
+    var picks = state.picks.map(function (id) {
+      for (var i = 0; i < reg.courses.length; i++) if (reg.courses[i].id === id) return reg.courses[i];
+      return null;
+    }).filter(Boolean);
+    for (var r = 0; r < state.rounds; r++) {
+      if (picks.length) {
+        var c = picks[r % picks.length];
+        var p = priceOf(c, reg);
+        p.name = c.name;
+        plan.push(p);
+      } else {
+        var t = priceOf(tier, reg);
+        t.name = TIER_NAMES[state.tier] + " tier";
+        plan.push(t);
+      }
+    }
+    return plan;
+  }
+
+  function calculate() {
+    var reg = region();
+    var tier = reg.tiers[state.tier];
+    var plan = roundPlan();
+    var green = 0, caddie = 0, includedCount = 0, cartIncludedCount = 0;
+    plan.forEach(function (p) { green += p.green; caddie += p.caddie; if (p.included) includedCount++; if (p.cartIncluded) cartIncludedCount++; });
+    var tips = usd(reg.tip, reg.cur) * state.rounds;
+    var nights = state.days - 1;
+    var rooms = Math.ceil(state.group / 2);
+    var hotel = rooms * nights * tier.hotel / state.group;
+    var vehicles = Math.ceil(state.group / 4);
+    var transfer = vehicles * (reg.airport + reg.course * state.rounds) / state.group;
+    var pp = green + caddie + tips + hotel + transfer;
+    return {
+      reg: reg, tier: tier, plan: plan, green: green, caddie: caddie, tips: tips,
+      hotel: hotel, transfer: transfer, pp: pp, groupTotal: pp * state.group,
+      nights: nights, rooms: rooms, vehicles: vehicles, includedCount: includedCount, cartIncludedCount: cartIncludedCount
+    };
+  }
+
+  function fillRegions() {
+    var sel = $("cp-region");
+    var c = countryOf(state.country);
+    sel.innerHTML = "";
+    c.regions.forEach(function (rid) {
+      var o = document.createElement("option");
+      o.value = rid;
+      o.textContent = REGIONS[rid].name;
+      sel.appendChild(o);
+    });
+    if (c.regions.indexOf(state.region) === -1) state.region = c.regions[0];
+    sel.value = state.region;
+    sel.disabled = c.regions.length === 1;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function infoRow(dl, label, value) {
+    var row = el("div", "cp-info-row");
+    row.appendChild(el("dt", "", label));
+    row.appendChild(el("dd", "", value));
+    dl.appendChild(row);
+  }
+
+  function renderCourses() {
+    var reg = region();
+    var list = $("cp-course-list");
+    list.innerHTML = "";
+    $("cp-picks-hint").textContent = "Tick the courses you want to play in " + reg.name + ". Your rounds will rotate through them and use their checked fees. Tap Info to see fees, caddie rules and drive time.";
+    reg.courses.forEach(function (c) {
+      var p = priceOf(c, reg);
+      var item = el("div", "cp-course-item");
+      var row = el("div", "cp-course");
+      var label = el("label", "cp-course-label");
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = c.id;
+      input.checked = state.picks.indexOf(c.id) !== -1;
+      input.addEventListener("change", function () {
+        if (input.checked) { if (state.picks.indexOf(c.id) === -1) state.picks.push(c.id); }
+        else { state.picks = state.picks.filter(function (x) { return x !== c.id; }); }
+        render();
+      });
+      var text = el("span", "cp-ctext");
+      text.appendChild(el("span", "cp-cname", c.name));
+      var bits = [];
+      if (c.included) bits.push("Caddie and cart included");
+      else if (c.cartIncluded) bits.push("Cart included");
+      if (c.est) bits.push("Some fees estimated");
+      if (bits.length) text.appendChild(el("span", "cp-cmeta", bits.join(". ")));
+      label.appendChild(input);
+      label.appendChild(text);
+      row.appendChild(label);
+      row.appendChild(el("span", "cp-cprice", money(p.green + p.caddie)));
+
+      var details = el("details", "cp-info");
+      var summary = el("summary", "cp-info-btn", "Info");
+      summary.setAttribute("aria-label", "Info about " + c.name);
+      details.appendChild(summary);
+      var card = el("div", "cp-info-card");
+      card.appendChild(el("p", "cp-info-title", c.name));
+      var dl = el("dl", "cp-info-list");
+      var feeLabel = c.included ? "Checked round price" : "Checked green fee";
+      var feeText = money(usd(c.green, reg.cur)) + (reg.cur ? " (" + local(c.green, reg.cur) + ")" : "") + ". " + CHECKED;
+      if (c.included) feeText += ". Includes the caddie and cart";
+      else if (c.cartIncluded) feeText += ". Includes the cart";
+      infoRow(dl, feeLabel, feeText);
+      infoRow(dl, "Caddie and cart", c.policy);
+      infoRow(dl, "Drive time", c.drive);
+      infoRow(dl, "Why play it", c.note);
+      card.appendChild(dl);
+      row.appendChild(details);
+      item.appendChild(row);
+      item.appendChild(card);
+      details.addEventListener("toggle", function () {
+        card.hidden = !details.open;
+        summary.textContent = details.open ? "Hide info" : "Info";
+      });
+      card.hidden = true;
+      list.appendChild(item);
+    });
+  }
+
+  function render() {
+    var r = calculate();
+    var reg = r.reg;
+    var cname = countryOf(state.country).name;
+    $("cp-region-hint").textContent = reg.hint;
+    $("cp-days-out").textContent = nightsText(state.days);
+    $("cp-rounds-out").textContent = plural(state.rounds, "round");
+    $("cp-group-out").textContent = plural(state.group, "golfer");
+    $("cp-group-minus").disabled = state.group <= 1;
+    $("cp-group-plus").disabled = state.group >= 8;
+
+    $("cp-trip").textContent = reg.name + ", " + nightsText(state.days) + ", " + plural(state.rounds, "round") + ", " + plural(state.group, "golfer");
+    $("cp-pp").textContent = money(r.pp);
+    $("cp-group-total").textContent = money(r.groupTotal);
+    $("cp-group-label").textContent = state.group === 1 ? "Whole trip" : "Whole group of " + state.group;
+
+    $("cp-green").textContent = money(r.green);
+    $("cp-green-note").textContent = r.includedCount === state.rounds ? "Includes the caddie and cart" : (r.includedCount > 0 ? "Some rounds include the caddie and cart" : "Green fee only, per golfer");
+    $("cp-caddie").textContent = money(r.caddie);
+    if (r.includedCount === state.rounds) $("cp-caddie-note").textContent = "Included in the green fees above";
+    else if (r.cartIncludedCount > 0) $("cp-caddie-note").textContent = "Caddie fees, with the cart included in some rates";
+    else $("cp-caddie-note").textContent = "Paid at the course, per golfer";
+    $("cp-tips").textContent = money(r.tips);
+    $("cp-tip-note").textContent = state.country === "japan" ? "Tipping is not customary in Japan" : "Cash tips to your caddie";
+    $("cp-hotel").textContent = money(r.hotel);
+    $("cp-hotel-note").textContent = plural(r.nights, "night") + ", " + plural(r.rooms, "room") + " at about " + money(r.tier.hotel) + " per room per night";
+    $("cp-transfer").textContent = money(r.transfer);
+    $("cp-transfer-note").textContent = "Return airport transfer plus " + plural(state.rounds, "course trip") + ", " + plural(r.vehicles, "vehicle") + " shared";
+    $("cp-sum").textContent = money(r.pp);
+
+    var used = $("cp-rounds-used");
+    used.innerHTML = "";
+    var strong = el("strong", "", state.picks.length ? "Rounds used: " : TIER_NAMES[state.tier] + " tier: ");
+    used.appendChild(strong);
+    used.appendChild(document.createTextNode(state.picks.length ? r.plan.map(function (p) { return p.name; }).join(", ") + "." : r.tier.label + "."));
+
+    $("cp-tip-title").textContent = "Good to know in " + reg.name;
+    var ul = $("cp-tip-list");
+    ul.innerHTML = "";
+    reg.tips.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    ul.appendChild(el("li", "cp-excluded", "Flights and meals are not included in this estimate."));
+  }
+
+  $("cp-country").addEventListener("change", function (e) {
+    state.country = countryOf(e.target.value).id;
+    state.region = countryOf(state.country).regions[0];
+    state.picks = [];
+    fillRegions();
+    renderCourses();
+    render();
+  });
+  $("cp-region").addEventListener("change", function (e) {
+    if (REGIONS[e.target.value] && REGIONS[e.target.value].country === state.country) state.region = e.target.value;
+    state.picks = [];
+    renderCourses();
+    render();
+  });
+  $("cp-days").addEventListener("input", function (e) { state.days = clamp(e.target.value, 3, 14); render(); });
+  $("cp-rounds").addEventListener("input", function (e) { state.rounds = clamp(e.target.value, 1, 10); render(); });
+  $("cp-group-minus").addEventListener("click", function () { state.group = clamp(state.group - 1, 1, 8); render(); });
+  $("cp-group-plus").addEventListener("click", function () { state.group = clamp(state.group + 1, 1, 8); render(); });
+  Array.prototype.forEach.call(root.querySelectorAll("input[name=cp-tier]"), function (elx) {
+    elx.addEventListener("change", function () { if (elx.checked) { state.tier = elx.value; render(); } });
+  });
+  $("cp-clear").addEventListener("click", function () { state.picks = []; renderCourses(); render(); });
+
+  fillRegions();
+  renderCourses();
+  render();
+
+  // Exposed for testing only.
+  window.cpCalcTest = { state: state, calculate: calculate, REGIONS: REGIONS, COUNTRIES: COUNTRIES, render: render, renderCourses: renderCourses, fillRegions: fillRegions };
+})();
+</script>
+</body>
+</html>

@@ -4,10 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asia Golf Trip Budget Calculator | The Caddie's Playbook</title>
-<meta name="description" content="Estimate green fees, caddies, tips, hotel and transfers across 56 golf courses in Thailand, Vietnam, Japan, Bali, Malaysia and the Philippines.">
+<meta name="description" content="56 verified courses across 6 countries. Estimate green fees, caddies, carts, hotels, and airport transfers in seconds.">
+<link rel="canonical" href="https://calculator.caddiesplaybook.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Caddie's Playbook">
+<meta property="og:url" content="https://calculator.caddiesplaybook.com/">
 <meta property="og:title" content="Asia Golf Trip Budget Calculator | The Caddie's Playbook">
-<meta property="og:description" content="Estimate green fees, caddies, tips, hotel and transfers across 56 golf courses in Thailand, Vietnam, Japan, Bali, Malaysia and the Philippines.">
-<meta property="og:image" content="https://calculator.caddiesplaybook.com/logo.png">
+<meta property="og:description" content="56 verified courses across 6 countries. Estimate green fees, caddies, carts, hotels, and airport transfers in seconds.">
+<meta property="og:image" content="https://calculator.caddiesplaybook.com/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Asia Golf Trip Budget Calculator from The Caddie's Playbook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asia Golf Trip Budget Calculator | The Caddie's Playbook">
+<meta name="twitter:description" content="56 verified courses across 6 countries. Estimate green fees, caddies, carts, hotels, and airport transfers in seconds.">
+<meta name="twitter:image" content="https://calculator.caddiesplaybook.com/og-preview.png">
+<meta name="twitter:image:alt" content="Asia Golf Trip Budget Calculator from The Caddie's Playbook">
 <link rel="icon" type="image/png" href="./logo.png">
 <style>
 html,body{margin:0;background:#FFF5DB;font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;}
@@ -82,6 +94,9 @@ html,body{margin:0;background:#FFF5DB;font-family:"Helvetica Neue", Helvetica, A
 .cp-calc-root .cp-total-box.cp-primary{background:var(--cp-gold);border-color:var(--cp-gold);color:var(--cp-green-dark);}
 .cp-calc-root .cp-total-label{font-size:13px;font-weight:600;opacity:.9;}
 .cp-calc-root .cp-total-num{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-top:2px;}
+.cp-calc-root .cp-news-cta{margin:0;padding:14px 26px;background:var(--cp-cream);border-bottom:1px solid var(--cp-line);color:var(--cp-ink);font-size:14.5px;line-height:1.45;}
+.cp-calc-root .cp-news-cta a{color:var(--cp-green);font-weight:700;text-decoration:none;}
+.cp-calc-root .cp-news-cta a:hover{text-decoration:underline;}
 .cp-calc-root .cp-breakdown{padding:8px 26px 4px;}
 .cp-calc-root .cp-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--cp-line);}
 .cp-calc-root .cp-row .cp-rname{font-weight:600;font-size:15px;}
@@ -122,7 +137,7 @@ html,body{margin:0;background:#FFF5DB;font-family:"Helvetica Neue", Helvetica, A
   .cp-calc-root .cp-wrap{padding:0 14px;}
   .cp-calc-root .cp-card{padding:20px 16px;}
   .cp-calc-root .cp-results-top{padding:20px 16px;}
-  .cp-calc-root .cp-breakdown,.cp-calc-root .cp-rounds{padding-left:16px;padding-right:16px;}
+  .cp-calc-root .cp-breakdown,.cp-calc-root .cp-rounds,.cp-calc-root .cp-news-cta{padding-left:16px;padding-right:16px;}
   .cp-calc-root .cp-tip{margin-left:16px;margin-right:16px;}
   .cp-calc-root .cp-totals{grid-template-columns:1fr;}
   .cp-calc-root .cp-total-num{font-size:34px;}
@@ -266,6 +281,7 @@ html,body{margin:0;background:#FFF5DB;font-family:"Helvetica Neue", Helvetica, A
             </div>
           </div>
         </div>
+        <p class="cp-news-cta">Want the full itinerary and booking tips? <a href="https://www.caddiesplaybook.com/subscribe">Get the free weekly newsletter →</a></p>
         <div class="cp-breakdown">
           <div class="cp-row"><div><span class="cp-rname">Green fees</span><span class="cp-rnote" id="cp-green-note"></span></div><span class="cp-ramt" id="cp-green">$0</span></div>
           <div class="cp-row"><div><span class="cp-rname">Caddie and cart fees</span><span class="cp-rnote" id="cp-caddie-note"></span></div><span class="cp-ramt" id="cp-caddie">$0</span></div>
